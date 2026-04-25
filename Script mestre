@@ -51,3 +51,56 @@ if __name__ == "__main__":
     # Exemplo de uso contínuo
     print(meu_escaner.scan_multiespectral(19.3, "Alta", 79))
     print(f"Status Atual -> Temp: {meu_escaner.temp_core}°C | Bateria: {meu_escaner.carga_bateria}%")
+
+
+# O Codigo abaixo é o aprimorado e a modificação feita
+
+
+import time
+import random
+
+class MateriaFlow_OS:
+    def __init__(self):
+        # Base de Dados: O 'Cérebro' do Escâner
+        self.elementos = {
+            "79": {"n": "Ouro", "d": 19.3, "o": "Terra/Asteroides"},
+            "26": {"n": "Ferro", "d": 7.8, "o": "Terrestre"},
+            "92": {"n": "Urânio", "d": 19.1, "o": "Radioativo"},
+            "hematita": {"n": "Hematita", "d": 5.2, "o": "Marte"}
+        }
+        self.temp = 32.0
+        self.bateria = 100
+
+    def verificar_hardware(self):
+        """Impede o derretimento dos chips FPGA"""
+        if self.temp > 85.0:
+            print("[ALERTA] Temperatura Crítica! Iniciando resfriamento...")
+            return False
+        if self.bateria < 5:
+            print("[ALERTA] Energia insuficiente.")
+            return False
+        return True
+
+    def scan(self, densidade, atomo_id=None):
+        if not self.verificar_hardware(): return "Sistema em Standby."
+
+        print("[*] Varredura Multiespectral em curso...")
+        time.sleep(1) # Processamento do chip
+        self.temp += 7.5
+        self.bateria -= 3
+
+        # Busca por correspondência atômica (Raio-X)
+        alvo = self.elementos.get(str(atomo_id))
+        
+        if alvo:
+            return f"MATCH: {alvo['n']} | Origem: {alvo['o']} | Densidade: {densidade}"
+        else:
+            # Protocolo de Anomalia Arcturiana
+            hash_unk = f"ARK-{densidade}-{random.randint(100, 999)}"
+            return f"ANOMALIA: Assinatura {hash_unk} não catalogada na Terra."
+
+# Inicialização
+if __name__ == "__main__":
+    os = MateriaFlow_OS()
+    print(os.scan(19.3, 79)) # Exemplo Ouro
+    print(f"Status: {os.temp}°C | Bat: {os.bateria}%")
