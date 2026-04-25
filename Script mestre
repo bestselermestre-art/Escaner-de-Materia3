@@ -1,0 +1,53 @@
+import time
+import random
+
+class MateriaFlowOS:
+    def __init__(self):
+        # 1. Base de Conhecimento Atômico
+        self.tabela_periodica = {
+            "79": {"nome": "Ouro", "densidade": 19.3, "atomo": "Au"},
+            "26": {"nome": "Ferro", "densidade": 7.8, "atomo": "Fe"},
+            "13": {"nome": "Alumínio", "densidade": 2.7, "atomo": "Al"},
+            "hematita": {"densidade": 5.2, "origem": "Marte"}
+        }
+        
+        # 2. Sensores de Hardware (Monitoramento em Tempo Real)
+        self.temp_core = 35.0
+        self.carga_bateria = 100
+        self.estado_chips = "FPGA Operacional"
+
+    def verificar_integridade(self):
+        """Impede que o hardware derreta durante o processamento"""
+        if self.temp_core > 85.0:
+            print("\n[!!!] ALERTA TÉRMICO: Resfriamento Ativo Necessário.")
+            return False
+        return True
+
+    def scan_multiespectral(self, d_lida, c_lida, rx_atomo=None):
+        """Executa a fusão de sensores e a varredura em espiral"""
+        if not self.verificar_integridade():
+            return "ERRO: Sistema bloqueado para proteção das peças."
+
+        print(f"\n[*] Iniciando Varredura em Espiral... (Consumo: 5W)")
+        time.sleep(1.2) # Simulação de tempo de processamento do chip
+        
+        # O esforço de processamento aumenta a temperatura
+        self.temp_core += 8.5
+        self.carga_bateria -= 2
+
+        # Lógica de Identificação
+        alvo = self.tabela_periodica.get(str(rx_atomo))
+        
+        if alvo:
+            return f"[+] DETECTADO: {alvo['nome']} ({alvo.get('atomo', '??')}) | Densidade: {d_lida}"
+        else:
+            # Protocolo de Matéria Desconhecida
+            id_unk = f"ARK-{d_lida}-{random.randint(100,999)}"
+            return f"[!] ANOMALIA: Assinatura {id_unk} registrada. Classificação: Exótica."
+
+# --- Bloco de Inicialização ---
+if __name__ == "__main__":
+    meu_escaner = MateriaFlowOS()
+    # Exemplo de uso contínuo
+    print(meu_escaner.scan_multiespectral(19.3, "Alta", 79))
+    print(f"Status Atual -> Temp: {meu_escaner.temp_core}°C | Bateria: {meu_escaner.carga_bateria}%")
