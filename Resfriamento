@@ -1,0 +1,53 @@
+import time
+import random
+
+class MateriaFlow_OS:
+    def __init__(self):
+        self.elementos = {
+            "79": {"n": "Ouro", "d": 19.3, "o": "Terra/Asteroides"},
+            "26": {"n": "Ferro", "d": 7.8, "o": "Terrestre"},
+            "92": {"n": "Urânio", "d": 19.1, "o": "Radioativo"},
+            "hematita": {"n": "Hematita", "d": 5.2, "o": "Marte"}
+        }
+        self.temp = 32.0
+        self.bateria = 100
+
+    def verificar_hardware(self):
+        """Verifica temperatura e bateria antes da varredura"""
+        if self.temp > 85.0:
+            print("[ALERTA] Temperatura crítica detectada!")
+            self.resfriamento_automatico()
+            return False
+        if self.bateria < 5:
+            print("[ALERTA] Energia insuficiente.")
+            return False
+        return True
+
+    def resfriamento_automatico(self):
+        """Ativa protocolo de resfriamento para proteger os chips"""
+        print("[*] Resfriamento automático ativado...")
+        time.sleep(1.5)  # Simula tempo de resfriamento
+        self.temp -= 20.0
+        print(f"[OK] Temperatura estabilizada em {self.temp:.1f}°C.")
+
+    def scan(self, densidade, atomo_id=None):
+        if not self.verificar_hardware():
+            return "Sistema em Standby."
+
+        print("[*] Varredura Multiespectral em curso...")
+        time.sleep(1)  # Processamento do chip
+        self.temp += 7.5
+        self.bateria -= 3
+
+        alvo = self.elementos.get(str(atomo_id))
+        if alvo:
+            return f"MATCH: {alvo['n']} | Origem: {alvo['o']} | Densidade: {densidade}"
+        else:
+            hash_unk = f"ARK-{densidade}-{random.randint(100, 999)}"
+            return f"ANOMALIA: Assinatura {hash_unk} não catalogada na Terra."
+
+# Inicialização
+if __name__ == "__main__":
+    os = MateriaFlow_OS()
+    print(os.scan(19.3, 79))  # Exemplo Ouro
+    print(f"Status: {os.temp}°C | Bat: {os.bateria}%")
